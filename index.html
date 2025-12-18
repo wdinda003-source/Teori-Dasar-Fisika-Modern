@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teori Dasar Fisika Modern</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f4f6fb;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    nav {
+      background: #fff;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #2a5298;
+      font-weight: bold;
+    }
+    section {
+      padding: 30px;
+      margin: 20px auto;
+      max-width: 900px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    h2 {
+      color: #1e3c72;
+    }
+    .rumus {
+      background: #eef3ff;
+      padding: 15px;
+      border-left: 5px solid #2a5298;
+      margin: 15px 0;
+      font-size: 1.1em;
+    }
+    canvas {
+      display: block;
+      margin: 20px auto;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fff;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #2a5298;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Teori Dasar Fisika Modern</h1>
+  <p>Memahami dunia mikroskopik dan relativistik</p>
+</header>
+
+<nav>
+  <a href="#pengantar">Pengantar</a>
+  <a href="#materi">Rumus</a>
+  <a href="#contoh">Contoh Soal</a>
+  <a href="#animasi">Animasi</a>
+</nav>
+
+<section id="pengantar">
+  <h2>Pengantar / Apersepsi</h2>
+  <p>
+    Fisika modern berkembang ketika fisika klasik tidak lagi mampu menjelaskan
+    fenomena-fenomena tertentu, seperti radiasi benda hitam, efek fotolistrik,
+    dan perilaku partikel subatomik. Teori dasar fisika modern mencakup
+    <b>mekanika kuantum</b> dan <b>relativitas</b>, yang menjelaskan alam semesta
+    pada skala sangat kecil dan kecepatan sangat tinggi.
+  </p>
+</section>
+
+<section id="materi">
+  <h2>Rumus Dasar Fisika Modern</h2>
+
+  <div class="rumus">
+    <b>1. Energi Foton (Planck)</b><br />
+    E = h · f
+  </div>
+
+  <div class="rumus">
+    <b>2. Energi Relativistik</b><br />
+    E = mc²
+  </div>
+
+  <div class="rumus">
+    <b>3. Panjang Gelombang de Broglie</b><br />
+    λ = h / p
+  </div>
+
+  <div class="rumus">
+    <b>4. Efek Fotolistrik</b><br />
+    E<sub>foton</sub> = W + E<sub>kin</sub>
+  </div>
+</section>
+
+<section id="contoh">
+  <h2>Contoh Soal</h2>
+  <p><b>Soal:</b> Sebuah foton memiliki frekuensi 5 × 10<sup>14</sup> Hz.
+  Hitung energi foton tersebut! (h = 6,63 × 10<sup>-34</sup> J·s)</p>
+
+  <p><b>Penyelesaian:</b></p>
+  <p>E = h · f</p>
+  <p>E = (6,63 × 10<sup>-34</sup>) (5 × 10<sup>14</sup>)</p>
+  <p>E = 3,315 × 10<sup>-19</sup> joule</p>
+</section>
+
+<section id="animasi">
+  <h2>Animasi Sederhana (Gelombang Partikel)</h2>
+  <p>Animasi berikut menggambarkan konsep gelombang partikel pada fisika modern.</p>
+  <canvas id="waveCanvas" width="600" height="200"></canvas>
+</section>
+
+<footer>
+  <p>© 2025 | Website Pembelajaran Fisika Modern</p>
+</footer>
+
+<script>
+  const canvas = document.getElementById("waveCanvas");
+  const ctx = canvas.getContext("2d");
+  let t = 0;
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.beginPath();
+    for (let x = 0; x < canvas.width; x++) {
+      let y = 100 + 40 * Math.sin((x * 0.05) + t);
+      ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "#2a5298";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    t += 0.1;
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+</body>
+</html>
